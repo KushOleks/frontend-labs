@@ -41,7 +41,7 @@ export default function AppLayout() {
             <span className="text-sm text-base-content/75">Лабораторна №6</span>
             <label className="flex items-center gap-2 text-sm">
               Палітра
-              <select className="select select-sm w-auto" value={theme} onChange={changeTheme}>
+              <select className="select select-ghost select-sm w-auto border-transparent bg-transparent shadow-none hover:bg-transparent focus:border-transparent focus:outline-none focus-visible:bg-base-300" value={theme} onChange={changeTheme}>
                 {Object.entries(palettes).map(([value, label]) => (
                   <option key={value} value={value}>{label}</option>
                 ))}
