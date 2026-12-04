@@ -8,18 +8,40 @@ const demoUser = {
   name: 'Студент',
 };
 
+const { password: demoPassword, ...publicUser } = demoUser;
+const sessionKey = 'traffic-lights-lab7-user';
+
+function restoreUser() {
+  try {
+    return localStorage.getItem(sessionKey) === publicUser.id ? publicUser : null;
+  } catch {
+    return null;
+  }
+}
+
+function persistUser(user) {
+  try {
+    if (user) localStorage.setItem(sessionKey, user.id);
+    else localStorage.removeItem(sessionKey);
+  } catch {
+    // Keep the in-memory session usable when browser storage is unavailable.
+  }
+}
+
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(restoreUser);
 
   function login({ username, password }) {
-    if (username.trim() !== demoUser.username || password !== demoUser.password) return false;
-    setUser({ id: demoUser.id, username: demoUser.username, name: demoUser.name });
+    if (username.trim() !== demoUser.username || password !== demoPassword) return false;
+    persistUser(publicUser);
+    setUser(publicUser);
     return true;
   }
 
   function logout() {
+    persistUser(null);
     setUser(null);
   }
 
