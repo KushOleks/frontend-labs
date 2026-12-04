@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router';
 import { useTrafficLights } from './TrafficLightsContext';
 
@@ -8,15 +9,45 @@ const navigation = [
   ['/status', 'Стан'],
 ];
 
+const palettes = {
+  dim: 'Темна',
+  light: 'Світла',
+  nord: 'Північна',
+  forest: 'Лісова',
+};
+
+const themeKey = 'traffic-lights-lab6-theme';
+
 export default function AppLayout() {
   const { load, reloadTrafficLights } = useTrafficLights();
 
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem(themeKey);
+    return Object.hasOwn(palettes, saved) ? saved : 'dim';
+  });
+
+  function changeTheme(event) {
+    const nextTheme = event.target.value;
+    setTheme(nextTheme);
+    localStorage.setItem(themeKey, nextTheme);
+  }
+
   return (
-    <div className="min-h-screen bg-base-200">
+    <div data-theme={theme} className="min-h-screen bg-base-200 text-base-content">
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-10">
         <header className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Світлофор</h1>
-          <span className="text-sm text-base-content/75">Лабораторна №6</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-sm text-base-content/75">Лабораторна №6</span>
+            <label className="flex items-center gap-2 text-sm">
+              Палітра
+              <select className="select select-sm w-auto" value={theme} onChange={changeTheme}>
+                {Object.entries(palettes).map(([value, label]) => (
+                  <option key={value} value={value}>{label}</option>
+                ))}
+              </select>
+            </label>
+          </div>
         </header>
         <nav className="mb-7 flex flex-wrap gap-1 border-b border-base-300 pb-3" aria-label="Головна навігація">
           {navigation.map(([path, label]) => (
