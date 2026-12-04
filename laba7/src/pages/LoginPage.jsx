@@ -29,6 +29,11 @@ export default function LoginPage() {
     <section className="panel mx-auto max-w-md" aria-labelledby="login-title">
       <div className="panel-body">
         <h2 className="card-title" id="login-title">Вхід до керування</h2>
+        {from?.pathname === '/control' && (
+          <p className="alert alert-info text-sm" role="status">
+            Щоб керувати світлофором, увійди в обліковий запис.
+          </p>
+        )}
         <p className="text-sm text-base-content/75">Навчальні дані: <code>student</code> / <code>traffic</code></p>
         <form className="grid gap-4" onSubmit={handleSubmit} onChange={() => setError('')}>
           <label className="grid gap-1.5 text-sm">
