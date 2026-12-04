@@ -30,7 +30,7 @@ export default function LoginPage() {
       <div className="panel-body">
         <h2 className="card-title" id="login-title">Вхід до керування</h2>
         {from?.pathname === '/control' && (
-          <p className="alert alert-info text-sm" role="status">
+          <p className="alert alert-error text-sm" role="status">
             Щоб керувати світлофором, увійди в обліковий запис.
           </p>
         )}
