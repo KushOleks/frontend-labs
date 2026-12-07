@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: dim --default;
+}
+
+@layer components {
+  .panel {
+    @apply card min-w-0 border border-base-300 bg-base-100 shadow-sm;
+  }
+
+  .panel-body {
+    @apply card-body gap-4 p-4 sm:p-6;
+  }
+
+  .page-title {
+    @apply mb-5 text-2xl font-semibold tracking-tight;
+  }
+}
+
+:where(button, a, select):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-lamp, .loading {
+    transition: none;
+    animation: none;
+  }
+}
