@@ -1,7 +1,5 @@
 # Залікова робота. Світлофор F1
 
-**Студент:** Олександр Кушнірчук
-
 [Опублікована робота](https://kusholeks.github.io/frontend-labs/#/f1-traffic-light) · [Умова курсу](https://volodymyr-kovdrysh.github.io/frontend-labs-2026/assessment/index.html)
 
 ## Реалізація
