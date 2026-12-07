@@ -27,7 +27,6 @@ export default function AppLayout() {
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-10">
         <header className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Світлофор</h1>
-          <span className="text-sm text-base-content/75">Залікова робота</span>
         </header>
         <nav className="mb-7 flex flex-wrap gap-1 border-b border-base-300 pb-3" aria-label="Головна навігація">
           {links.map(([path, label]) => (
