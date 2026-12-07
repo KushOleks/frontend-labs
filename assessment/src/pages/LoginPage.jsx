@@ -9,7 +9,8 @@ export default function LoginPage() {
   const [error, setError] = useState('');
 
   const from = location.state?.from;
-  const destination = from?.pathname === '/control'
+  const fromProtectedPage = ['/control', '/f1-traffic-light'].includes(from?.pathname);
+  const destination = fromProtectedPage
     ? { pathname: from.pathname, search: from.search, hash: from.hash }
     : '/control';
 
@@ -29,9 +30,9 @@ export default function LoginPage() {
     <section className="panel mx-auto max-w-md" aria-labelledby="login-title">
       <div className="panel-body">
         <h2 className="card-title" id="login-title">Вхід до керування</h2>
-        {from?.pathname === '/control' && (
+        {fromProtectedPage && (
           <p className="alert alert-error text-sm" role="status">
-            Щоб керувати світлофором, увійди в обліковий запис.
+            Щоб відкрити захищену сторінку, увійди в обліковий запис.
           </p>
         )}
         <p className="text-sm text-base-content/75">Навчальні дані: <code>student</code> / <code>traffic</code></p>
